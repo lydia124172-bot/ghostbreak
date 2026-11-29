@@ -44,7 +44,7 @@
     <section id="appBox" class="hidden" style="display:grid;gap:22px;">
       <section id="products-panel" class="panel">
         <h2>本月集選</h2>
-        <p class="lead">換月請用「封存本期」。說明第一行寫【紫瑄老闆親測推薦】與商品名，可貼 YouTube 實測短片連結。</p>
+        <p class="lead">換月請用「封存本期」。第一行寫商品名稱，第二行單獨寫國家（日本、韓國、中國、泰國、台灣）。前台卡片會顯示「日本選物」、商品名，以及下面這欄的售價。</p>
         <form id="productForm" class="admin-grid">
           <input type="hidden" id="productId" />
           <div>
@@ -69,13 +69,13 @@
           <div>
             <label class="field" for="listingText">商品說明</label>
             <p class="lead" style="margin:-4px 0 8px;">寫特色與規格即可。YouTube 也可貼在說明裡；自己的 MP4 請用下面「親測短片」上傳或貼網址。</p>
-            <textarea id="listingText" class="form-input listing-text" rows="8" placeholder="【紫瑄老闆親測推薦】台灣鑄鐵鍋（附私房煎牛排時間表）&#10;台灣&#10;自己用了很久，這個月想推薦給你。"></textarea>
+            <textarea id="listingText" class="form-input listing-text" rows="8" placeholder="日式陶瓷茶杯&#10;日本&#10;釉色溫潤，日常喝茶剛好。"></textarea>
           </div>
           <div>
             <label class="field" for="priceInput">售價（新台幣）</label>
             <div class="admin-actions" style="align-items:center;gap:10px;margin-bottom:4px;">
               <span class="price-field-prefix" aria-hidden="true">NT$</span>
-              <input id="priceInput" class="form-input price-field-input" type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="1280" />
+              <input id="priceInput" class="form-input price-field-input" type="number" min="1" max="9999999" step="1" inputmode="numeric" placeholder="480" />
             </div>
             <p class="lead" style="margin:0;">前台商品頁與結帳金額以這裡為準；上方小標籤也會顯示「價格」。</p>
           </div>
@@ -413,7 +413,7 @@
       const badgeM = name.match(/^【([^】]+)】/) || raw.match(/【(紫瑄[^】]*)】/);
       return {
         name,
-        badge: badgeM ? badgeM[1] : '紫瑄老闆親測推薦',
+        badge: badgeM ? badgeM[1] : (origin ? `${origin}選物` : '精選'),
         origin,
         price: priceFromField() || (priceM ? priceM[0] : ''),
         stock: /缺貨|售完|完售/.test(raw) ? '缺貨' : '有貨',

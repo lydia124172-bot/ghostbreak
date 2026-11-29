@@ -21,15 +21,14 @@
       const p = (data.products || []).find((row) => row.id === id);
       const box = document.getElementById('page');
       if (!p) {
-        box.innerHTML = '<p class="empty-note">這件不在本期。請回本月專區。</p><p><a class="more" href="/issue">本月專區</a></p>';
+        box.innerHTML = '<p class="empty-note">這件不在本期。</p><p><a class="more" href="/#picks">回選物</a></p>';
         return;
       }
       document.title = shownName(p) + ' — 瑄品集選';
       const payload = cartPayload(p);
       const note = productBodyText(p, 16);
       box.innerHTML = `
-        <p class="issue-folio"><span>${escapeHtml(p.origin || 'THIS ISSUE')}</span><span>親測短片</span></p>
-        <p class="kicker">紫瑄老闆親測</p>
+        <p class="op-badge" style="position:static;display:inline-block;margin-bottom:12px;">${escapeHtml(p.origin || '精選')}選物</p>
         <h1>${escapeHtml(shownName(p))}</h1>
         <p class="lead body-text">${bodyHtml(note)}</p>
         <div class="item-layout">
@@ -39,13 +38,13 @@
           </div>
           <aside class="item-buy">
             <p class="price" style="font-size:20px;">${escapeHtml(p.price || '')} ${stockNote(p)}</p>
-            <p class="lead">直播裡實測的那一段，放在上面。看完可直接結帳，不必再搜商品名。</p>
+            <p class="lead">看完說明，可以直接放進購物車。</p>
             <div class="admin-actions">
               ${isSoldOut(p) ? soldOutButton('btn btn-ink') : `
               <button class="btn btn-ink" type="button" data-buy="${payload}">立即結帳</button>
               <button class="btn btn-ghost" type="button" data-add="${payload}">放入購物</button>`}
             </div>
-            <a class="more" href="/issue">回本月專區</a>
+            <a class="more" href="/#picks">回選物</a>
           </aside>
         </div>`;
       bindAddButtons(box);
