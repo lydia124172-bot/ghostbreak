@@ -1956,3 +1956,99 @@ body[data-page="home"] .op-foot .footer-line {
   .op-bloom-tl, .op-bloom-br { opacity: 0.8; }
   .op-section { width: min(1120px, calc(100% - 28px)); }
 }
+
+/* Admin uses the same blush storefront palette */
+body[data-page="admin"] {
+  background: linear-gradient(180deg, #fff6f7 0%, #fff 320px);
+  color: #6d4550;
+}
+body[data-page="admin"] .admin-header {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid #f3e0e4;
+}
+body[data-page="admin"] .admin-header .goldbar { display: none; }
+body[data-page="admin"] .brand strong { color: #8a5362; }
+body[data-page="admin"] .brand small { color: #b08996; }
+body[data-page="admin"] .admin-actions a,
+body[data-page="admin"] .admin-jump a {
+  color: #8a6270;
+  border-bottom-color: transparent;
+  letter-spacing: 0.08em;
+}
+body[data-page="admin"] .panel h1,
+body[data-page="admin"] .panel h2,
+body[data-page="admin"] .check-block h2 {
+  font-family: "Noto Serif TC", serif;
+  font-weight: 500;
+  color: #8d5666;
+  letter-spacing: 0.08em;
+}
+body[data-page="admin"] .panel,
+body[data-page="admin"] .item {
+  background: #fff;
+  border: 1px solid #f0d7dc;
+  border-radius: 18px;
+}
+body[data-page="admin"] .panel .lead,
+body[data-page="admin"] label.field,
+body[data-page="admin"] .meta { color: #8d6a74; }
+body[data-page="admin"] .form-input,
+body[data-page="admin"] .listing-text {
+  border: 1px solid #f0d7dc !important;
+  border-radius: 14px !important;
+  padding: 12px 14px !important;
+  color: #5c3e48;
+  background: #fff;
+}
+body[data-page="admin"] .form-input:focus,
+body[data-page="admin"] .listing-text:focus { border-color: #e3b7c0 !important; }
+body[data-page="admin"] .price-field-prefix { color: #8a5362; }
+body[data-page="admin"] .btn-copper,
+body[data-page="admin"] .btn-ink,
+body[data-page="admin"] .btn-dark,
+body[data-page="admin"] .order-tabs button.is-on {
+  background: #8d5362;
+  border-color: #8d5362;
+  color: #fff;
+  border-radius: 999px;
+}
+body[data-page="admin"] .btn-ghost,
+body[data-page="admin"] .btn-line,
+body[data-page="admin"] .order-tabs button {
+  background: #fff;
+  color: #8a5362;
+  border: 1px solid #e8c6cd;
+  border-radius: 999px;
+}
+body[data-page="admin"] .dropzone {
+  border: 1px dashed #e8c6cd;
+  background: #fbf7f3;
+  border-radius: 18px;
+  color: #8d6a74;
+}
+body[data-page="admin"] .dropzone b { color: #8a5362; font-family: "Noto Serif TC", serif; font-weight: 500; }
+body[data-page="admin"] .dropzone.is-on,
+body[data-page="admin"] .dropzone:focus {
+  border-color: #e3b7c0;
+  background: #fff6f7;
+}
+body[data-page="admin"] .parse-chips span {
+  border-color: #e8c6cd;
+  color: #8a5362;
+}
+body[data-page="admin"] .parse-chips em { color: #b08a62; }
+body[data-page="admin"] .photo-chip.is-cover .photo-chip-img img { outline-color: #8d5362; }
+body[data-page="admin"] .photo-cover-btn {
+  background: #f8e4e8;
+  color: #8a5362;
+}
+body[data-page="admin"] .photo-cover-btn.is-on {
+  background: #8d5362;
+  color: #fff;
+}
+body[data-page="admin"] #stock-panel:target,
+body[data-page="admin"] #orders-panel:target,
+body[data-page="admin"] #products-panel:target {
+  outline-color: #e3b7c0;
+}
+body[data-page="admin"] .status-pill { background: #f8e4e8; color: #8a5362; }
