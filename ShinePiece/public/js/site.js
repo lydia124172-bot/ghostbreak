@@ -332,7 +332,6 @@ function renderChrome() {
           <nav class="nav" id="nav">
             ${navLink('/', 'home', '首頁')}
             <a href="/#picks">選物</a>
-            <a href="/#philosophy">理念</a>
             <a href="/#guide">購物須知</a>
             ${navLink('/wish', 'wish', '許願池')}
             ${navLink('/track', 'track', '訂單追蹤')}
@@ -415,6 +414,9 @@ const menuBtn = document.getElementById('menuBtn');
 const nav = document.getElementById('nav');
 if (menuBtn && nav) {
   menuBtn.addEventListener('click', () => nav.classList.toggle('open'));
+  nav.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => nav.classList.remove('open'));
+  });
 }
 
 fetch('/api/config').then((r) => r.json()).then((data) => {
