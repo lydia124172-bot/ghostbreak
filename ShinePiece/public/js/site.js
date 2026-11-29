@@ -321,7 +321,7 @@ function renderChrome() {
   const header = document.querySelector('[data-shell="header"]');
   if (header) {
     header.outerHTML = `
-      <header class="site-header">
+      <header class="site-header${PAGE === 'home' ? ' is-soft' : ''}">
         <div class="goldbar"></div>
         <div class="wrap header-inner">
           <button class="menu-btn" id="menuBtn" type="button" aria-label="開啟選單"><span></span><span></span><span></span></button>
@@ -331,12 +331,11 @@ function renderChrome() {
           </a>
           <nav class="nav" id="nav">
             ${navLink('/', 'home', '首頁')}
-            ${navLink('/issue', 'issue', '本月精選商品')}
-            ${navLink('/journal', 'journal', '主編部落格')}
-            ${navLink('/track', 'track', '訂單追蹤')}
+            <a href="/#picks">選物</a>
+            <a href="/#philosophy">理念</a>
+            <a href="/#guide">購物須知</a>
             ${navLink('/wish', 'wish', '許願池')}
-            <a href="/#live">蝦皮直播</a>
-            ${navLink('/order', 'order', '結帳')}
+            ${navLink('/track', 'track', '訂單追蹤')}
           </nav>
           <div class="header-side">
             <a class="header-line hidden" data-line href="#">LINE 諮詢</a>
@@ -347,12 +346,36 @@ function renderChrome() {
       </header>`;
   }
   const footer = document.querySelector('[data-shell="footer"]');
-  if (footer) {
+  if (footer && PAGE === 'home') {
+    footer.outerHTML = `
+      <footer class="site-footer op-foot">
+        <div class="wrap op-foot-grid">
+          <div>
+            <p class="op-foot-brand">瑄品集選</p>
+            <p class="op-foot-tag">日本・中國・韓國・泰國・台灣・生活選物</p>
+          </div>
+          <div class="op-foot-side">
+            <nav class="footer-links">
+              <a href="/#picks">逛逛商品</a>
+              <a href="/#guide">購物須知</a>
+              <a href="/wish">許願池</a>
+              <a href="/journal">主編部落格</a>
+              <a href="/track">訂單追蹤</a>
+              <a href="/privacy">隱私權</a>
+              <a class="footer-line hidden" data-line href="#">加入 LINE</a>
+              <a id="liveRoom" class="hidden" href="#">蝦皮直播</a>
+            </nav>
+            <p class="op-foot-copy">© 2026 瑄品集選・Lydia Global Company</p>
+          </div>
+        </div>
+      </footer>`;
+  } else if (footer) {
     footer.outerHTML = `
       <footer class="site-footer">
         <div class="wrap">
           <span>© 瑄品集選　版權由 Lydia Global Company 所有</span>
           <nav class="footer-links">
+            <a href="/#picks">選物</a>
             <a href="/track">訂單追蹤</a>
             <a href="/privacy">隱私權政策</a>
             <a href="/terms">服務條款</a>

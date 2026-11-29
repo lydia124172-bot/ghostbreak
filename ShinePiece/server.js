@@ -31,9 +31,6 @@ app.use(express.urlencoded({ extended: true }));
 
 const pages = {
   '/': 'index.html',
-  '/shop': 'issue.html',
-  '/issue': 'issue.html',
-  '/live': 'issue.html',
   '/qr': 'qr.html',
   '/cart': 'cart.html',
   '/order': 'order.html',
@@ -690,6 +687,9 @@ function sendPage(req, res, file, status = 200) {
   res.status(status).type('html').send(html);
 }
 
+['/shop', '/issue', '/live'].forEach((route) => {
+  app.get(route, (_req, res) => res.redirect(302, '/#picks'));
+});
 Object.entries(pages).forEach(([route, file]) => {
   app.get(route, (req, res) => sendPage(req, res, file));
 });
@@ -714,7 +714,6 @@ app.get('/sitemap.xml', (req, res) => {
   const origin = seoOrigin(req);
   const urls = [
     { loc: '/', freq: 'weekly' },
-    { loc: '/issue', freq: 'weekly' },
     { loc: '/journal', freq: 'weekly' },
     { loc: '/wish', freq: 'monthly' },
     { loc: '/partner', freq: 'monthly' },

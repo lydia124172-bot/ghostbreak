@@ -4,119 +4,238 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>瑄品集選 — Shine Piece</title>
-  <meta name="description" content="瑄品集選：教了二十六年英文的牛排館老闆，用挑剔眼光每月精選生活好物。" />
+  <meta name="description" content="瑄品集選：給自己一份小小的寵愛。每月精選日本、韓國、中國、泰國與台灣的生活好物，用過才上架。" />
   <link rel="icon" href="/logo.png" type="image/png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=35" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css?v=37" />
 </head>
 <body data-page="home">
   <div data-shell="header"></div>
-  <div class="hero-frame is-cover is-compact">
-    <img class="hero-photo" id="themeVisual" src="/images/hero-tea.jpg" alt="瑄品集選封面" />
-    <div class="cover-veil"></div>
-    <div class="cover-type">
-      <p class="cover-kicker" id="coverIssue">Vol. 2026.09</p>
-      <p class="cover-display">SHINE<br>PIECE</p>
-      <p class="cover-zh">瑄品集選</p>
-      <strong class="hidden" id="themeTitle"></strong>
-      <p class="cover-label" id="coverLabel">本月精選，實測過才推</p>
-      <em id="coverEnglish">From a steakhouse table, with a teacher's eye.</em>
-    </div>
-  </div>
 
-  <section class="ed-board">
-    <a class="ed-tile is-photo is-mid" href="/issue">
-      <img src="/images/hero-tea.jpg" alt="">
-      <span>本月精選商品</span>
-    </a>
-    <article class="ed-tile is-olive" id="country">
-      <p class="month-mark" id="monthLabel">本月國家</p>
-      <h2 id="countryHead">每一期，只深讀一個地方。</h2>
-      <p class="lead hidden" id="countryLead"></p>
-      <p class="country-unbox">本月精選商品</p>
-      <div id="countryProducts" class="country-products" aria-label="本月精選商品"></div>
-      <a class="more" href="/issue">更多</a>
-    </article>
+  <main class="op">
+    <section class="op-hero" id="top">
+      <svg class="op-bloom op-bloom-tl" viewBox="0 0 120 120" aria-hidden="true">
+        <g transform="translate(58 62) rotate(-18)" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1.3">
+          <path d="M0-6C8-24 16-32 0-48C-16-32-8-24 0-6"/>
+          <path d="M0-6C8-24 16-32 0-48C-16-32-8-24 0-6" transform="rotate(72)"/>
+          <path d="M0-6C8-24 16-32 0-48C-16-32-8-24 0-6" transform="rotate(144)"/>
+          <path d="M0-6C8-24 16-32 0-48C-16-32-8-24 0-6" transform="rotate(216)"/>
+          <path d="M0-6C8-24 16-32 0-48C-16-32-8-24 0-6" transform="rotate(288)"/>
+          <circle r="3.5"/>
+        </g>
+      </svg>
+      <svg class="op-bloom op-bloom-br" viewBox="0 0 160 160" aria-hidden="true">
+        <g transform="translate(78 78) rotate(12)" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="1.3">
+          <path d="M0-7C10-30 20-40 0-58C-20-40-10-30 0-7"/>
+          <path d="M0-7C10-30 20-40 0-58C-20-40-10-30 0-7" transform="rotate(72)"/>
+          <path d="M0-7C10-30 20-40 0-58C-20-40-10-30 0-7" transform="rotate(144)"/>
+          <path d="M0-7C10-30 20-40 0-58C-20-40-10-30 0-7" transform="rotate(216)"/>
+          <path d="M0-7C10-30 20-40 0-58C-20-40-10-30 0-7" transform="rotate(288)"/>
+          <circle r="4"/>
+        </g>
+      </svg>
+      <p class="op-kicker">Gift for yourself</p>
+      <h1>給自己一份<br>小小的寵愛</h1>
+      <p class="op-lead">生活中的儀式感，從喜歡的好物開始。</p>
+      <a class="op-cta" href="#picks">挑選我的心動好物</a>
+    </section>
 
-    <a class="ed-tile is-photo is-wide" href="#letter">
-      <img src="/images/ed-table.jpg" alt="">
-      <span>01　主編的話</span>
-    </a>
-    <article class="ed-tile is-cream" id="letter">
-      <p class="news-title">FROM THE EDITOR</p>
-      <h1 id="heroTitle">主編部落格。</h1>
-      <p class="letter-body" id="heroLead">一位教了二十六年英文的牛排館老闆，用挑剔的眼光與國際視野，每個月帶你開箱一個國家的生活好物。</p>
-      <blockquote class="pull-quote" id="pullQuote">每個月只深讀一個國家。用過的，才寫進這一期。</blockquote>
-      <p class="letter-sign">瑄品集選　Shine Piece</p>
-      <a class="more" href="/journal">閱讀主編部落格</a>
-    </article>
-
-    <a class="ed-tile is-photo is-mid" id="livePhoto" href="https://s.shopee.tw/W77I6hhQ2" target="_blank" rel="noopener noreferrer">
-      <img src="/images/ed-room.jpg" alt="">
-      <span>蝦皮直播</span>
-    </a>
-
-    <article class="ed-tile is-dark" id="live">
-      <p class="news-title">SHOPEE LIVE</p>
-      <h2 id="liveTitle">蝦皮賣場直播間</h2>
-      <p class="live-times hidden" id="liveWhen"></p>
-      <p class="lead hidden" id="liveNote"></p>
-      <a class="shop-entry" id="liveRoom" href="https://s.shopee.tw/W77I6hhQ2" target="_blank" rel="noopener noreferrer">進蝦皮賣場</a>
-    </article>
-    <article class="ed-tile is-cream is-notes hidden" id="notesTile">
-      <p class="news-title">NOTES</p>
-      <div class="note-stack">
-        <div id="col1Block" class="hidden">
-          <h3 id="col1Title"></h3>
-          <p id="col1Body"></p>
-        </div>
-        <div id="col2Block" class="hidden">
-          <h3 id="col2Title"></h3>
-          <p id="col2Body"></p>
-        </div>
-        <div id="col3Block" class="hidden">
-          <h3 id="col3Title"></h3>
-          <p id="col3Body"></p>
-        </div>
+    <section class="op-split" id="philosophy">
+      <div class="op-split-brand">
+        <p class="op-word">瑄品</p>
+        <p class="op-word-en">Slow living,<br>good things.</p>
       </div>
-    </article>
+      <div class="op-split-copy">
+        <p class="op-kicker">Our philosophy</p>
+        <h2>把喜歡的美好，<br>帶回家。</h2>
+        <p>質感不必昂貴，也不必刻意追求。一位教了二十六年英文的牛排館老闆，用挑剔的眼光看日常：從一只茶杯、一件配飾到天天用得到的小物。每個月只深讀一個地方。用過的，才寫進這一期。</p>
+      </div>
+    </section>
 
-    <article class="ed-tile is-olive is-back">
-      <h2>過往回顧</h2>
-      <p class="lead hidden" id="archiveNote"></p>
-      <ul class="archive-list" id="archiveList"></ul>
-      <a class="more" href="/wish">許願池</a>
-    </article>
-    <article class="ed-tile is-cream hidden" id="nextCard">
-      <p class="news-title">NEXT ISSUE</p>
-      <h2 id="nextTitle"></h2>
-      <p class="lead" id="nextNote"></p>
-    </article>
-  </section>
+    <section class="op-soft">
+      <h2>每一天，都值得被溫柔對待</h2>
+      <p>不必遠行。讓被挑選過的小物，陪你把日常過得慢一點。</p>
+      <ul class="op-points">
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 6c1 4 4 6 8 6-4 1-6 4-6 8-1-4-4-6-8-6 4-1 6-4 6-8z"/></svg>
+          日韓中泰台精選
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26s-8-5-8-11a5 5 0 0 1 8-4 5 5 0 0 1 8 4c0 6-8 11-8 11z"/></svg>
+          用過，才留下
+        </li>
+        <li>
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5l1.6 6.2L24 13l-6.4 1.8L16 21l-1.6-6.2L8 13l6.4-1.8z"/></svg>
+          心動，再帶回家
+        </li>
+      </ul>
+    </section>
 
-  <nav class="ed-origins" id="origins"></nav>
+    <section class="op-section op-places" id="places">
+      <p class="op-kicker" id="placeKicker">Five destinations</p>
+      <h2 id="placeTitle">五地好物・一次收藏</h2>
+      <p class="op-place-lead" id="placeLead">點一個地方，只看那裡的選物。</p>
+      <div class="op-arches" id="placesRow"></div>
+    </section>
+
+    <section class="op-section op-shop" id="picks">
+      <div class="op-filters" id="filters" role="tablist" aria-label="依產地篩選"></div>
+      <div class="op-grid" id="products"></div>
+      <p class="op-shop-note" id="shopNote"></p>
+    </section>
+
+    <section class="op-section op-guide" id="guide">
+      <p class="op-kicker">Shopping guide</p>
+      <h2>購物須知</h2>
+      <div class="op-faq">
+        <details>
+          <summary>如何選購商品？</summary>
+          <p>先依國家篩。點進商品可看說明與親測短片。卡片右下角的加號會放進購物車，再去結帳。當月下架、錯過的，可到<a href="/wish">許願池</a>登記，人數夠了再考慮回鍋。</p>
+        </details>
+        <details>
+          <summary>配送與運費</summary>
+          <p>結帳可選宅配到府，或超商取貨。運費依你選的方式，在結帳頁顯示。出貨後到<a href="/track">訂單追蹤</a>查進度。</p>
+        </details>
+        <details>
+          <summary>退換貨與客服</summary>
+          <p>退換貨依消保法，並以訂單確認與個案通知為準。寫信到 <a href="mailto:lydia3530@gmail.com">lydia3530@gmail.com</a>，或由頁尾加入 LINE 官方帳號。</p>
+        </details>
+      </div>
+    </section>
+  </main>
 
   <div data-shell="footer"></div>
-  <script src="/js/site.js?v=33"></script>
+  <script src="/js/site.js?v=34"></script>
   <script>
-    const notes = { 日本: 'Japan', 韓國: 'Korea', 中國: 'China', 泰國: 'Thailand', 台灣: 'Taiwan' };
-    fetch('/api/config').then((r) => r.json()).then((data) => {
-      document.getElementById('origins').innerHTML = (data.origins || []).map((o) => `
-        <a class="${data.themeOrigin === o ? 'is-theme' : ''}" href="/issue">${o}<i>${notes[o] || ''}</i></a>
-      `).join('');
-      const archive = data.archive || [];
-      document.getElementById('archiveList').innerHTML = archive.slice(0, 4).map((month) => `
-        <li><a href="/wish"><b>${month.themeTitle || month.label}</b><span>${month.label}</span></a></li>
-      `).join('') || '<li>尚無過刊。換月封存後會出現在這裡。</li>';
-      const list = data.products || [];
-      const country = document.getElementById('country');
-      const countryProducts = document.getElementById('countryProducts');
-      if (list.length && countryProducts) {
-        countryProducts.innerHTML = list.slice(0, 4).map((p) => countryPick(p)).join('');
-        country.classList.add('has-picks');
-      } else if (countryProducts) {
-        countryProducts.innerHTML = '<p class="country-empty">本月精選商品準備中。</p>';
+    const PLACE = {
+      日本: ['Japan', '職人美學・簡約實用', 'sand'],
+      中國: ['China', '東方韻味・新式設計', 'blush'],
+      韓國: ['Korea', '柔和色調・生活時尚', 'lilac'],
+      泰國: ['Thailand', '慢活香氣・日常儀式', 'sand'],
+      台灣: ['Taiwan', '在地質感・剛剛好', 'blush'],
+    };
+    const NUM = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+    let all = [];
+    let origins = [];
+    let origin = '';
+    let themeOrigin = '';
+
+    function prettyPrice(value) {
+      return String(value || '').replace(/^售價[:：\s]*/, '').trim();
+    }
+
+    function placeMeta(name) {
+      return PLACE[name] || [name, '生活裡剛剛好的一件', 'blush'];
+    }
+
+    function drawPlaces() {
+      const n = origins.length;
+      const label = n > 0 && n <= 10 ? NUM[n] : String(n);
+      document.getElementById('placeKicker').textContent = n === 3 ? 'Three destinations' : 'Destinations';
+      document.getElementById('placeTitle').textContent = n ? `${label}地好物・一次收藏` : '好物・一次收藏';
+      const reading = themeOrigin ? `本月正在讀${themeOrigin}。` : '';
+      document.getElementById('placeLead').textContent = `${reading}點一個地方，只看那裡的選物。`;
+      document.getElementById('placesRow').innerHTML = origins.map((name) => {
+        const [en, line, tone] = placeMeta(name);
+        const on = themeOrigin === name ? ' is-now' : '';
+        return `<button class="op-arch is-${tone}${on}" type="button" data-place="${escapeHtml(name)}">
+          ${themeOrigin === name ? '<em>本月</em>' : ''}
+          <span>${escapeHtml(en)}</span>
+          <strong>${escapeHtml(name)}選物</strong>
+          <small>${escapeHtml(line)}</small>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('[data-place]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          origin = btn.getAttribute('data-place') || '';
+          syncFilters();
+          drawProducts();
+          document.getElementById('picks').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    }
+
+    function card(p) {
+      const payload = cartPayload(p);
+      const cover = productCover(p);
+      const photo = cover
+        ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(shownName(p))}" loading="lazy">`
+        : '<span class="op-photo-empty"></span>';
+      const tag = p.flash ? '回鍋快閃' : `${p.origin || '精選'}選物`;
+      const price = prettyPrice(p.price);
+      const action = isSoldOut(p)
+        ? '<span class="op-sold">售完</span>'
+        : `<button class="op-plus" type="button" data-add="${payload}" aria-label="放入購物車">+</button>`;
+      return `<article class="op-card">
+        <a class="op-photo" href="/item/${encodeURIComponent(p.id)}">${photo}<span class="op-badge">${escapeHtml(tag)}</span></a>
+        <div class="op-card-body">
+          <h3><a href="/item/${encodeURIComponent(p.id)}">${escapeHtml(shownName(p))}</a></h3>
+          <div class="op-card-row">
+            <span class="op-price">${escapeHtml(price)}</span>
+            ${action}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function drawProducts() {
+      const rows = origin ? all.filter((p) => p.origin === origin) : all;
+      const box = document.getElementById('products');
+      const note = document.getElementById('shopNote');
+      if (!rows.length) {
+        box.innerHTML = '';
+        note.textContent = all.length ? '這個地方本月還沒有上架。' : '本期選物準備中。';
+        return;
       }
+      box.innerHTML = rows.map(card).join('');
+      note.textContent = '';
+      box.querySelectorAll('[data-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(JSON.parse(decodeURIComponent(btn.getAttribute('data-add'))));
+          btn.classList.add('is-in');
+          btn.textContent = '✓';
+          btn.setAttribute('aria-label', '已放入購物車');
+          window.setTimeout(() => {
+            btn.classList.remove('is-in');
+            btn.textContent = '+';
+            btn.setAttribute('aria-label', '放入購物車');
+          }, 900);
+        });
+      });
+    }
+
+    function syncFilters() {
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.classList.toggle('is-on', (btn.getAttribute('data-filter') || '') === origin);
+      });
+    }
+
+    function drawFilters() {
+      const cats = [''].concat(origins);
+      document.getElementById('filters').innerHTML = cats.map((name) => {
+        const label = name || '全部';
+        return `<button class="op-filter${name === origin ? ' is-on' : ''}" type="button" data-filter="${escapeHtml(name)}">${label}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          origin = btn.getAttribute('data-filter') || '';
+          syncFilters();
+          drawProducts();
+        });
+      });
+    }
+
+    fetch('/api/config').then((r) => r.json()).then((data) => {
+      all = data.products || [];
+      themeOrigin = String(data.themeOrigin || '').trim();
+      const fromData = (data.origins || []).filter(Boolean);
+      const fromProducts = all.map((p) => p.origin).filter(Boolean);
+      origins = [...new Set(fromData.concat(fromProducts))];
+      drawPlaces();
+      drawFilters();
+      drawProducts();
+    }).catch(() => {
+      document.getElementById('shopNote').textContent = '選物暫時讀不到，請稍後再重新整理。';
     });
   </script>
 </body>
