@@ -2093,6 +2093,70 @@ body[data-page="home"] .clean-foot .footer-links a { color: #666; }
 
 #picks,
 #guide { scroll-margin-top: 96px; }
+
+/* Customer pages share the white storefront */
+body:not([data-page="admin"]) {
+  background: #fff;
+  color: #222;
+}
+body:not([data-page="admin"]) .goldbar { display: none; }
+body:not([data-page="admin"]) .site-header,
+body:not([data-page="admin"]) .nav,
+body:not([data-page="admin"]) .site-footer {
+  background: #fff;
+  color: #222;
+  border-color: #eee;
+}
+body:not([data-page="admin"]) .brand strong,
+body:not([data-page="admin"]) .menu-btn,
+body:not([data-page="admin"]) .cart-btn,
+body:not([data-page="admin"]) .header-member,
+body:not([data-page="admin"]) .nav a,
+body:not([data-page="admin"]) .footer-links a,
+body:not([data-page="admin"]) h1,
+body:not([data-page="admin"]) h2 {
+  color: #222;
+}
+body:not([data-page="admin"]) .brand small,
+body:not([data-page="admin"]) .kicker,
+body:not([data-page="admin"]) .lead,
+body:not([data-page="admin"]) .issue-folio,
+body:not([data-page="admin"]) label.field {
+  color: #777;
+}
+body:not([data-page="admin"]) .nav a.active {
+  color: #e10600;
+  box-shadow: inset 0 -2px 0 #e10600;
+}
+body:not([data-page="admin"]) .page-head,
+body:not([data-page="admin"]) .panel,
+body:not([data-page="admin"]) .item {
+  background: #fff;
+  border-color: #eee;
+}
+body:not([data-page="admin"]) .btn-ink,
+body:not([data-page="admin"]) .btn-copper,
+body:not([data-page="admin"]) .btn-dark {
+  background: #e10600;
+  color: #fff;
+  border-radius: 0;
+}
+body:not([data-page="admin"]) .btn-ghost,
+body:not([data-page="admin"]) .btn-line {
+  background: #fff;
+  color: #222;
+  border: 1px solid #ddd;
+  border-radius: 0;
+}
+body:not([data-page="admin"]) .form-input {
+  background: #fff;
+  color: #222;
+  border: 0;
+  border-bottom: 1px solid #ddd;
+}
+body:not([data-page="admin"]) .form-input:focus { border-bottom-color: #e10600; }
+body:not([data-page="admin"]) a.more { color: #e10600; }
+body:not([data-page="admin"]) .cart-badge { background: #e10600; }
 .clean-tabs {
   display: flex;
   gap: 22px;
