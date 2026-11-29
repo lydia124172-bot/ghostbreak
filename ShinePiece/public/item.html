@@ -5,50 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>商品 — 瑄品集選</title>
   <link rel="icon" href="/logo.png" type="image/png" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=35" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/site.css?v=39" />
 </head>
 <body data-page="item">
   <div data-shell="header"></div>
-  <main class="wrap item-page" id="page">
-    <p class="empty-note">載入中。</p>
+  <main class="clean-item" id="page">
+    <p class="clean-note">載入中。</p>
   </main>
   <div data-shell="footer"></div>
-  <script src="/js/site.js?v=26"></script>
+  <script src="/js/site.js?v=35"></script>
   <script>
     const id = decodeURIComponent(location.pathname.split('/').pop() || '');
     fetch('/api/config').then((r) => r.json()).then((data) => {
       const p = (data.products || []).find((row) => row.id === id);
       const box = document.getElementById('page');
       if (!p) {
-        box.innerHTML = '<p class="empty-note">這件不在本期。</p><p><a class="more" href="/#picks">回選物</a></p>';
+        box.innerHTML = '<p class="clean-note">這件不在本期。</p><p><a href="/#picks">回選物</a></p>';
         return;
       }
       document.title = shownName(p) + ' — 瑄品集選';
       const payload = cartPayload(p);
       const note = productBodyText(p, 16);
+      const price = String(p.price || '').replace(/^售價[:：\s]*/, '').trim();
+      const shown = /NT\$|元/.test(price) ? price : (Number(String(price).replace(/[^\d]/g, '')) ? `NT$${Number(String(price).replace(/[^\d]/g, '')).toLocaleString('en-US')}` : price);
+      const action = isSoldOut(p)
+        ? '<button type="button" disabled>售完</button>'
+        : `<button type="button" data-add="${payload}">加入購物車</button>`;
       box.innerHTML = `
-        <p class="op-badge" style="position:static;display:inline-block;margin-bottom:12px;">${escapeHtml(p.origin || '精選')}選物</p>
-        <h1>${escapeHtml(shownName(p))}</h1>
-        <p class="lead body-text">${bodyHtml(note)}</p>
-        <div class="item-layout">
-          <div>
-            ${itemGalleryHtml(p)}
-            ${videoFrame(p.video)}
-          </div>
-          <aside class="item-buy">
-            <p class="price" style="font-size:20px;">${escapeHtml(p.price || '')} ${stockNote(p)}</p>
-            <p class="lead">看完說明，可以直接放進購物車。</p>
-            <div class="admin-actions">
-              ${isSoldOut(p) ? soldOutButton('btn btn-ink') : `
-              <button class="btn btn-ink" type="button" data-buy="${payload}">立即結帳</button>
-              <button class="btn btn-ghost" type="button" data-add="${payload}">放入購物</button>`}
-            </div>
-            <a class="more" href="/#picks">回選物</a>
-          </aside>
+        <div class="clean-hero">${itemGalleryHtml(p) || '<span class="clean-empty"></span>'}</div>
+        <div class="clean-buy">
+          <p class="clean-deal">${escapeHtml(shown)} ${stockNote(p)}</p>
+          <h1>${escapeHtml(shownName(p))}</h1>
+          <p class="clean-origin">${escapeHtml(p.origin || '精選')}</p>
+        </div>
+        <ul class="clean-service">
+          <li>宅配到府</li>
+          <li>超商取貨</li>
+          <li>訂單可追蹤</li>
+        </ul>
+        <section class="clean-desc">
+          <h2>描述</h2>
+          <div>${bodyHtml(note) || '<p>說明準備中。</p>'}</div>
+          ${hasVideo(p) ? videoFrame(p.video) : ''}
+        </section>
+        <div class="clean-bar">
+          <a href="/#picks" aria-label="回選物">選物</a>
+          ${action}
         </div>`;
-      bindAddButtons(box);
-      bindBuyButtons(box);
+      box.querySelectorAll('[data-add]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(JSON.parse(decodeURIComponent(btn.getAttribute('data-add'))));
+          btn.textContent = '已加入購物車';
+        });
+      });
     });
   </script>
 </body>

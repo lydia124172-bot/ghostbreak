@@ -348,25 +348,18 @@ function renderChrome() {
   const footer = document.querySelector('[data-shell="footer"]');
   if (footer && PAGE === 'home') {
     footer.outerHTML = `
-      <footer class="site-footer op-foot">
-        <div class="wrap op-foot-grid">
-          <div>
-            <p class="op-foot-brand">瑄品集選</p>
-            <p class="op-foot-tag">日本・中國・韓國・泰國・台灣・生活選物</p>
-          </div>
-          <div class="op-foot-side">
-            <nav class="footer-links">
-              <a href="/#picks">逛逛商品</a>
-              <a href="/#guide">購物須知</a>
-              <a href="/wish">許願池</a>
-              <a href="/journal">主編部落格</a>
-              <a href="/track">訂單追蹤</a>
-              <a href="/privacy">隱私權</a>
-              <a class="footer-line hidden" data-line href="#">加入 LINE</a>
-              <a id="liveRoom" class="hidden" href="#">蝦皮直播</a>
-            </nav>
-            <p class="op-foot-copy">© 2026 瑄品集選・Lydia Global Company</p>
-          </div>
+      <footer class="site-footer clean-foot">
+        <div class="wrap">
+          <span>© 2026 瑄品集選</span>
+          <nav class="footer-links">
+            <a href="/#picks">選物</a>
+            <a href="/#guide">購物須知</a>
+            <a href="/track">訂單追蹤</a>
+            <a href="/wish">許願池</a>
+            <a href="/privacy">隱私權</a>
+            <a class="footer-line hidden" data-line href="#">加入 LINE</a>
+            <a id="liveRoom" class="hidden" href="#">蝦皮直播</a>
+          </nav>
         </div>
       </footer>`;
   } else if (footer) {
