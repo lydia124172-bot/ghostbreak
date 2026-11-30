@@ -2,7 +2,7 @@ module.exports = {
   name: '麋鹿網',
   tagline: 'AI Smart SaaS Solutions',
   email: 'lydia3530@gmail.com',
-  lineUrl: 'https://line.me/R/ti/p/@155tgdul',
+  lineUrl: '',
   workKinds: ['品牌官網', 'SaaS', '智能體', '設計與自媒體'],
   products: [
     {

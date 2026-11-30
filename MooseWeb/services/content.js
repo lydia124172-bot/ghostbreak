@@ -68,7 +68,7 @@ function mergeContent(saved) {
   return {
     ...base,
     ...saved,
-    lineUrl: normalizeLineUrl(saved.lineUrl !== undefined ? saved.lineUrl : base.lineUrl),
+    lineUrl: '',
     workKinds: base.workKinds,
     products: mergeListsById(base.products, saved.products),
     works: mergeListsById(base.works, saved.works),
