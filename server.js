@@ -746,7 +746,7 @@ const GHOSTBREAK_PAGES = [
   '/tools/sms-character-counter.html',
   '/blog/how-to-break-up-over-text-anonymously.html', '/blog/send-anonymous-breakup-sms.html',
 ];
-app.get(GHOSTBREAK_PAGES, (_req, res) => res.redirect(301, '/chinese-check'));
+app.get(GHOSTBREAK_PAGES, (_req, res) => res.redirect(301, '/'));
 
 app.get(['/admin', '/admin.html'], (_req, res) => {
   res.setHeader('Cache-Control', 'no-cache');
@@ -755,13 +755,8 @@ app.get(['/admin', '/admin.html'], (_req, res) => {
 
 app.get(['/nc-admin', '/nc-admin.html'], (_req, res) => res.redirect(301, '/admin.html'));
 
-app.get('/chinese-check', (_req, res) => {
-  res.setHeader('Cache-Control', 'no-cache');
-  res.type('html').send(renderPublicHtml('chinese-check.html'));
-});
-
-app.get('/chinese-check/order', (_req, res) => {
-  res.type('html').send(renderPublicHtml('chinese-check-order.html'));
+app.get(['/chinese-check', '/chinese-check/order'], (_req, res) => {
+  res.status(404).type('html').send(renderPublicHtml('404.html'));
 });
 
 const MOOSE_ORIGIN = (process.env.MOOSE_ORIGIN || 'https://moose.bafuholdings.com').replace(/\/$/, '');
@@ -1000,10 +995,9 @@ const NC_GUIDE_PAGES = {
   '/chinese-check/chinese-for-meeting-parents': 'chinese-check/chinese-for-meeting-parents.html',
   '/chinese-check/google-translate-chinese-wrong': 'chinese-check/google-translate-chinese-wrong.html',
 };
-Object.entries(NC_GUIDE_PAGES).forEach(([route, file]) => {
+Object.keys(NC_GUIDE_PAGES).forEach((route) => {
   app.get(route, (_req, res) => {
-    res.setHeader('Cache-Control', 'public, max-age=3600');
-    res.type('html').send(renderPublicHtml(file));
+    res.status(404).type('html').send(renderPublicHtml('404.html'));
   });
 });
 

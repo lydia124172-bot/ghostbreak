@@ -6,13 +6,6 @@ module.exports = {
   workKinds: ['品牌官網', 'SaaS', '智能體', '設計與自媒體'],
   products: [
     {
-      id: 'native-chinese-check',
-      name: 'Native Chinese Check',
-      status: '已上線',
-      summary: '給外國人的母語中文修改。訊息、卡片、刺青與商業文案，由台灣人改成自然的繁體中文。獨立收費。',
-      href: 'https://bafuholdings.com/chinese-check',
-    },
-    {
       id: 'store-leads',
       name: '官網內建・留單與回覆',
       status: '委託官網時規劃',
@@ -210,22 +203,6 @@ module.exports = {
       cta: '提出諮詢',
     },
     {
-      id: 'native-chinese-check',
-      name: 'Native Chinese Check',
-      kind: 'SaaS',
-      summary:
-        '已上線的獨立 SaaS：給外國人把中文改得像台灣人會寫的話。官網含免費試用、方案與線上付款，不是麋鹿網站內的付費工具。',
-      features: [
-        '訪客貼上繁體中文，先跑免費 AI 檢查（自然度、問題句、簡短說明）',
-        '可選付費方案：由台灣母語者人工潤稿後 Email 回傳（一般 24–48 小時）',
-        '適用情境：感情訊息、見家長用語、名片、刺青用字、商業文案等',
-        '官網介紹、方案比較、常見問題與使用流程（英文介面，服務繁體中文）',
-        'PayPal／信用卡收款，依字數與方案計價（Quick Fix、刺青專案、深度潤稿等）',
-        '獨立網域與品牌頁，與麋鹿網主站分開運營',
-      ],
-      href: 'https://bafuholdings.com/chinese-check',
-    },
-    {
       id: 'mooseweb-lead',
       name: '留單與諮詢頁',
       kind: 'SaaS',
@@ -403,19 +380,9 @@ module.exports = {
           href: 'https://english.bafuholdings.com/',
         },
         {
-          title: '瑄品集選',
-          caption: '月刊選物、線上下單與後台上架',
-          href: 'https://shine.bafuholdings.com/',
-        },
-        {
           title: '麋鹿網',
           caption: '課程、付費工具、委託與智能體官網',
           href: '/',
-        },
-        {
-          title: 'Native Chinese Check',
-          caption: '獨立 SaaS 官網與付費流程',
-          href: 'https://bafuholdings.com/chinese-check',
         },
         {
           title: '官網內建留單',
