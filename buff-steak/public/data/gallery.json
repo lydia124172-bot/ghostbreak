@@ -1,12 +1,20 @@
 {
   "photos": [
     {
+      "src": "/images/menu-steak.jpg",
+      "caption": "深坑店精選牛排"
+    },
+    {
+      "src": "/images/menu-classic.jpg",
+      "caption": "深坑店經典排餐"
+    },
+    {
       "src": "/images/menu-1.png",
-      "caption": "原肉牛排排餐"
+      "caption": "士林店牛排排餐"
     },
     {
       "src": "/images/menu-3.png",
-      "caption": "海鮮排餐與沙拉吧"
+      "caption": "士林店其他排餐"
     }
   ],
   "videos": []
