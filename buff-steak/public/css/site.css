@@ -332,8 +332,10 @@ body.buff-page {
 
 .menu-posters {
   display: grid;
-  gap: 1.25rem;
-  max-width: 28rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  max-width: 52rem;
   margin: 0 auto 2.5rem;
 }
 
