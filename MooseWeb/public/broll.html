@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" href="/images/logo.png" type="image/png" />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/site.css?v=broll1" />
+  <link rel="stylesheet" href="/css/site.css?v=broll2" />
 </head>
 <body>
   <header class="site-header">
@@ -100,11 +100,16 @@
       return fetch(url, Object.assign({}, options, { headers: headers, credentials: 'same-origin' }));
     }
     let jobId = null;
-    let scriptRestored = false;
+    let jobScript = '';
+    let watchTimer = null;
+    function stopWatch() {
+      if (watchTimer) clearInterval(watchTimer);
+      watchTimer = null;
+    }
     function restoreScript(job) {
-      if (scriptRestored || script.value.trim() || !job || !job.script) return;
+      if (job && job.script) jobScript = job.script;
+      if (script.value.trim() || !job || !job.script) return;
       script.value = job.script;
-      scriptRestored = true;
     }
     let cfgStock = false;
     let cfgPixabay = false;
@@ -298,34 +303,42 @@
         msg.textContent = data.error || '失敗';
         return;
       }
-      msg.textContent = data.message || '已更新';
       renderScenes({ ...data, id: jobId });
+      if (data.rerender) {
+        watch(jobId);
+        return;
+      }
+      msg.textContent = data.message || '已更新';
     });
 
     function watch(id) {
       jobId = id;
+      stopWatch();
       submit.disabled = true;
       fetchAllBtn.disabled = true;
       renderBtn.disabled = true;
-      const timer = setInterval(async () => {
+      watchTimer = setInterval(async () => {
         const response = await ownerFetch('/api/broll/' + id);
         const job = await response.json();
         restoreScript(job);
-        msg.textContent = (job.message || '處理中') + '　' + (job.progress || 0) + '%';
+        const working = job.status === 'running' || job.status === 'rendering' || job.status === 'queued';
+        msg.textContent = working
+          ? ((job.message || '處理中') + '　' + (job.progress || 0) + '%')
+          : (job.message || '完成');
         if (job.status === 'rendering' || (job.scenes && job.scenes.length)) {
           results.classList.remove('hidden');
           if (job.scenes && job.scenes.length) renderScenes({ ...job, id });
           updatePreview(id, job);
         }
         if (job.status === 'done') {
-          clearInterval(timer);
+          stopWatch();
           submit.disabled = false;
           fetchAllBtn.disabled = !cfgStock;
           renderBtn.disabled = false;
           renderScenes({ ...job, id });
         }
         if (job.status === 'error' || !response.ok) {
-          clearInterval(timer);
+          stopWatch();
           submit.disabled = false;
           fetchAllBtn.disabled = !cfgStock;
           renderBtn.disabled = false;
@@ -377,7 +390,8 @@
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const text = script.value.trim();
-      if (text.length < 40) {
+      const sameJob = jobId && jobScript && text === jobScript.trim();
+      if (text.length < 40 || sameJob) {
         if (jobId) {
           renderBtn.disabled = false;
           renderBtn.click();
@@ -411,6 +425,9 @@
         .then((r) => r.json())
         .then((job) => {
           restoreScript(job);
+          if (job.message && job.status !== 'running' && job.status !== 'rendering' && job.status !== 'queued') {
+            msg.textContent = job.message;
+          }
           if (job.status === 'done') renderScenes({ ...job, id: existing });
           else watch(existing);
         })

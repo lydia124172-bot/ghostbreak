@@ -319,15 +319,17 @@ async function ressearchScene(folder, sceneIndex, searchQuery) {
   scenes[idx] = scene;
   const downloaded = countDownloaded(scenes);
   persistArtifacts(folder, scenes, hasApi, downloaded);
+  const rerender = Boolean(scene.local_file);
   writeStatus(folder, {
-    status: 'done',
+    status: rerender ? 'rendering' : 'done',
+    progress: rerender ? 5 : 100,
     scenes,
     downloaded_count: downloaded,
-    message: hasApi
-      ? `第 ${scene.index} 鏡已更新${scene.local_file ? '並下載' : '（請手動挑片）'}`
-      : `第 ${scene.index} 鏡搜尋詞已更新`,
+    message: rerender
+      ? `第 ${scene.index} 鏡已下載，正在重新合成預覽片…`
+      : `第 ${scene.index} 鏡搜尋詞已更新（請手動挑片）`,
   });
-  return scene;
+  return { scene, rerender };
 }
 
 module.exports = { runJob, writeStatus, ressearchScene, downloadAllScenes, renderPreviewJob };

@@ -543,10 +543,29 @@ app.post('/api/broll/:id/scene/:sceneIndex/ressearch', express.json({ limit: '32
   }
   const query = String(req.body?.query || '').trim();
   if (!query) return res.status(400).json({ error: '請填搜尋關鍵字（英文較準）。' });
+  if (brollRunning.has(req.params.id)) {
+    return res.status(409).json({ error: '這一支正在合成，請等它跑完再換鏡頭。' });
+  }
   try {
-    const scene = await brollJob.ressearchScene(folder, req.params.sceneIndex, query);
-    const status = brollStatus(req.params.id);
-    res.json({ ok: true, scene, id: req.params.id, ...status });
+    const found = await brollJob.ressearchScene(folder, req.params.sceneIndex, query);
+    const scene = found.scene;
+    const id = req.params.id;
+    if (found.rerender) {
+      brollRunning.add(id);
+      brollJob
+        .renderPreviewJob(folder)
+        .catch((err) => {
+          brollJob.writeStatus(folder, {
+            status: 'done',
+            progress: 100,
+            preview_error: err.message || '合成失敗',
+            message: `第 ${scene.index} 鏡已下載，但重新合成失敗：${err.message || '未知錯誤'}`,
+          });
+        })
+        .finally(() => brollRunning.delete(id));
+    }
+    const status = brollStatus(id);
+    res.json({ ok: true, scene, rerender: found.rerender, id, ...status });
   } catch (err) {
     res.status(400).json({ error: err.message || '重新搜尋失敗' });
   }
