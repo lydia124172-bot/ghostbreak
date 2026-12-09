@@ -34,7 +34,7 @@ async function generateImage(scene) {
     `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`,
     {
       method: 'POST',
-      signal: AbortSignal.timeout(45000),
+      signal: AbortSignal.timeout(90000),
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: promptFor(scene) }] }],
@@ -53,25 +53,45 @@ async function generateImage(scene) {
   return image;
 }
 
+function imageExt(buffer, mime) {
+  if (buffer[0] === 0xff && buffer[1] === 0xd8) return 'jpg';
+  if (buffer[0] === 0x89 && buffer[1] === 0x50) return 'png';
+  if (buffer.slice(0, 4).toString() === 'RIFF' && buffer.slice(8, 12).toString() === 'WEBP') return 'webp';
+  if (/png/i.test(mime)) return 'png';
+  if (/webp/i.test(mime)) return 'webp';
+  return 'jpg';
+}
+
+function stillArgs(imagePath, destPath, width, height) {
+  return [
+    '-y', '-loop', '1', '-i', imagePath, '-frames:v', '60',
+    '-vf', `scale=${width}:${height}:force_original_aspect_ratio=decrease,pad=${width}:${height}:(ow-iw)/2:(oh-ih)/2,fps=30`,
+    '-c:v', 'libx264', '-preset', 'ultrafast', '-tune', 'stillimage', '-crf', '30', '-threads', '1',
+    '-x264-params', 'ref=1:bframes=0',
+    '-pix_fmt', 'yuv420p', '-an', '-movflags', '+faststart',
+    destPath,
+  ];
+}
+
 async function stillToVideo(imagePath, destPath) {
   const bin = ffmpegBin();
   if (!bin) throw new Error('本機缺少 ffmpeg，無法把生成圖做成鏡頭。');
-  await runFfmpeg([
-    '-y',
-    '-loop', '1',
-    '-i', imagePath,
-    '-t', '15',
-    '-vf', 'scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p',
-    '-c:v', 'libx264',
-    '-pix_fmt', 'yuv420p',
-    '-an',
-    destPath,
-  ], destPath);
+  // 正式站整台只有 512MB。1080p、預設 preset 會把轉檔進程直接殺掉，畫面就變成 convert-failed。
+  try {
+    await runFfmpeg(stillArgs(imagePath, destPath, 1280, 720), destPath);
+  } catch (err) {
+    try { fs.unlinkSync(destPath); } catch { /* 略過 */ }
+    try {
+      await runFfmpeg(stillArgs(imagePath, destPath, 640, 360), destPath);
+    } catch {
+      throw err;
+    }
+  }
 }
 
 async function generateSceneClip(scene, destPath) {
   const image = await generateImage(scene);
-  const ext = /png/i.test(image.mime) ? 'png' : 'jpg';
+  const ext = imageExt(image.buffer, image.mime);
   const still = path.join(os.tmpdir(), `mw-broll-still-${Date.now()}.${ext}`);
   fs.writeFileSync(still, image.buffer);
   try {

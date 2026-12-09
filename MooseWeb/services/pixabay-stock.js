@@ -32,11 +32,40 @@ function clipSize(hit) {
 
 const QUERY_STOP = new Set([
   'a', 'an', 'the', 'of', 'in', 'on', 'at', 'to', 'for', 'with', 'and', 'or', 'from', 'into', 'over', 'by',
-  'close', 'up', 'shot', 'video', 'footage', 'graphic', 'animation', 'conceptual',
+  'close', 'up', 'shot', 'wide', 'group', 'groups', 'scene', 'cinematic', 'aerial', 'epic', 'dramatic',
+  'video', 'footage', 'graphic', 'animation', 'conceptual',
   'person', 'people', 'man', 'woman', 'human', 'hands', 'hand',
   'looking', 'showing', 'sitting', 'standing', 'holding', 'using', 'walking', 'moving', 'staring',
   'fast', 'slow', 'beautiful', 'dark', 'late', 'indoor', 'indoors', 'outdoor',
 ]);
+
+// 素材庫很少有這些原詞。改搜同一類、站上真的有的畫面。
+const BROADER = {
+  peasant: 'village crowd',
+  peasants: 'crowd protest',
+  farmer: 'village farm',
+  farmers: 'village farmers',
+  protesting: 'protest crowd',
+  protest: 'protest crowd',
+  rebel: 'protest crowd',
+  rebels: 'protest crowd',
+  spear: 'army soldiers',
+  spears: 'army soldiers',
+  shouting: 'crowd protest',
+  torch: 'crowd night',
+  torches: 'crowd night',
+  emperor: 'king palace',
+  throne: 'king throne',
+  imperial: 'palace castle',
+  royal: 'palace king',
+  court: 'palace throne',
+  ceremony: 'palace ceremony',
+  ancient: 'historical ancient',
+  medieval: 'castle knight',
+  battlefield: 'army battle',
+  soldier: 'army soldiers',
+  soldiers: 'army soldiers',
+};
 
 const GENERIC = new Set([
   'desk', 'laptop', 'wooden', 'screen', 'computer', 'office', 'day', 'city', 'street', 'modern',
@@ -67,8 +96,7 @@ function tagOverlap(query, hit) {
 function scoreHit(hit, query) {
   const wanted = specificWords(query);
   const overlap = tagOverlap(query, hit);
-  const need = wanted.length >= 2 ? 2 : 1;
-  if (!wanted.length || overlap.count < need) return -1;
+  if (!wanted.length || overlap.count < 1) return -1;
   const size = clipSize(hit);
   const width = size?.width || 0;
   const height = size?.height || 0;
@@ -80,10 +108,25 @@ function scoreHit(hit, query) {
   return score;
 }
 
-function searchPhrase(query) {
+function queryVariants(query) {
   const words = specificWords(query);
-  const picked = (words.length ? words : contentWords(query)).slice(0, 3);
-  return picked.join(' ') || String(query || '').trim();
+  const base = words.length ? words : contentWords(query);
+  const variants = [];
+  const early = [];
+  const late = [];
+  for (const word of base) {
+    if (!BROADER[word]) continue;
+    if (word === 'ancient' || word === 'medieval') late.push(BROADER[word]);
+    else early.push(BROADER[word]);
+  }
+  const broad = early.length ? early : late;
+  variants.push(...broad);
+  if (base.length > 1) variants.push(base.slice(0, 2).join(' '));
+  const phrase = base.slice(0, 3).join(' ');
+  if (phrase) variants.push(phrase);
+  const longest = [...base].sort((a, b) => b.length - a.length)[0];
+  if (longest) variants.push(longest);
+  return variants.filter((item, index) => item && variants.indexOf(item) === index).slice(0, 5);
 }
 
 async function searchVideos(query, perPage = 20, options = {}) {
@@ -112,9 +155,11 @@ async function frameAccepts(filePath, scene) {
     if (!key) return false;
     const prompt = [
       `旁白：「${String(scene.narration || '').replace(/\s+/g, ' ').slice(0, 180)}」`,
-      `這一鏡必須看到：${String(scene.visual || scene.subject_en || '').replace(/\s+/g, ' ').slice(0, 180)}`,
-      '這張圖有沒有清楚拍到旁白在講的那個東西？',
-      '如果拍到的是別的東西（網路線或交換器特寫、雲朵、飛機、筆電鍵盤、辦公室文件、主機板當科技壁紙），而旁白不是在講那些，回答 no。',
+      `希望畫面：${String(scene.visual || scene.subject_en || '').replace(/\s+/g, ' ').slice(0, 180)}`,
+      '同一類畫面就可以用，不必跟旁白逐字一樣，服裝和年代不同也算。',
+      '例如：起義、吶喊、武器，可以用人群、抗議、遊行、士兵、村莊；皇帝、宮廷、登基、典禮，可以用宮殿、城堡、王座、國王、儀式。',
+      '只有主題完全無關才回答 no（旁白在講人群或宮廷，畫面卻是筆電、辦公室、城市夜景、雲、飛機、鍵盤、主機板）。',
+      '拿不準、但看得出是同一類，回答 yes。',
       '只回答 yes 或 no。',
     ].join('\n');
     const models = ['gemini-flash-lite-latest', 'gemini-3.6-flash'];
@@ -181,20 +226,27 @@ async function fetchSceneVideo(scene, clipsDir, fileName, options = {}) {
     .filter((q, i, arr) => q && arr.indexOf(q) === i);
 
   let lastUrl = searchPageUrl(scene.search_query || 'video');
+  const tried = new Set();
+  let checks = 0;
   for (const query of queries) {
-    lastUrl = searchPageUrl(query);
-    const phrase = searchPhrase(query);
+    for (const phrase of queryVariants(query)) {
+    if (checks >= 5) break;
+    if (tried.has(phrase)) continue;
+    tried.add(phrase);
+    lastUrl = searchPageUrl(phrase);
     const hits = await searchVideos(phrase, 20);
     const ranked = (hits || [])
       .filter((hit) => hit?.id && !usedIds.has(String(hit.id)))
-      .map((hit) => ({ hit, score: scoreHit(hit, query) }))
-      .filter((row) => row.score >= 40)
-      .sort((a, b) => b.score - a.score);
-    const candidates = ranked.slice(0, 1);
+      .map((hit) => ({ hit, score: scoreHit(hit, phrase) }))
+      .sort((a, b) => (b.score - a.score) || ((b.hit.downloads || 0) - (a.hit.downloads || 0)));
+    const matched = ranked.filter((row) => row.score >= 40).slice(0, 2);
+    const candidates = matched.length ? matched : ranked.slice(0, 2);
     for (const row of candidates) {
+      if (checks >= 5) break;
       const hit = row.hit;
       const fileUrl = pickVideoUrl(hit.videos);
       if (!fileUrl) continue;
+      checks += 1;
       const localPath = path.join(clipsDir, fileName);
       try {
         await downloadFile(fileUrl, localPath);
@@ -203,7 +255,7 @@ async function fetchSceneVideo(scene, clipsDir, fileName, options = {}) {
           try { fs.unlinkSync(localPath); } catch { /* 略過 */ }
           continue;
         }
-        const overlap = tagOverlap(query, hit);
+        const overlap = tagOverlap(phrase, hit);
         return {
           ok: true,
           local_file: path.basename(localPath),
@@ -219,6 +271,7 @@ async function fetchSceneVideo(scene, clipsDir, fileName, options = {}) {
         try { fs.unlinkSync(localPath); } catch { /* 略過 */ }
         continue;
       }
+    }
     }
   }
   return {

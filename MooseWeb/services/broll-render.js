@@ -162,6 +162,7 @@ async function muxSceneSegment(videoSrc, audioPath, output, durationSec, moving,
     '-map', '1:a:0',
     '-c:v', 'libx264',
     '-preset', 'veryfast',
+    '-threads', '2',
     '-crf', '22',
     '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
@@ -184,12 +185,12 @@ async function writeBumper(dest) {
   const sting = youtubeCut.sfxFor('section')[0];
   await runFfmpeg([
     '-y',
-    '-f', 'lavfi', '-i', 'color=c=0x14060c:s=1920x1080:r=30:d=0.45',
+    '-f', 'lavfi', '-i', 'color=c=0x14060c:s=1280x720:r=30:d=0.45',
     '-f', 'lavfi', '-t', String(sting.seconds), '-i', `aevalsrc=${sting.expr}:s=44100`,
     '-vf', youtubeCut.bumperFilters(),
     '-map', '0:v:0', '-map', '1:a:0',
     '-t', '0.45',
-    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-pix_fmt', 'yuv420p',
+    '-c:v', 'libx264', '-preset', 'veryfast', '-threads', '2', '-crf', '22', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
     '-shortest', '-movflags', '+faststart',
     dest,
@@ -325,7 +326,7 @@ async function renderPreview(folder, scenes, onProgress) {
     const joined = path.join(work, 'joined.mp4');
     await runFfmpeg([
       '-y', '-f', 'concat', '-safe', '0', '-i', list,
-      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-crf', '22',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-preset', 'veryfast', '-threads', '2', '-crf', '22',
       '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2',
       '-movflags', '+faststart', joined,
     ], joined);

@@ -52,11 +52,23 @@ function runFfmpeg(args, output) {
   const bin = ffmpegBin();
   if (!bin) return Promise.reject(new Error('no-ffmpeg'));
   return new Promise((resolve, reject) => {
-    const proc = spawn(bin, args, { windowsHide: true });
+    const proc = spawn(bin, ['-nostdin', ...args], { windowsHide: true, stdio: ['ignore', 'ignore', 'pipe'] });
+    let errText = '';
+    proc.stderr.on('data', (chunk) => {
+      errText += chunk.toString();
+      if (errText.length > 4000) errText = errText.slice(-4000);
+    });
     proc.on('error', reject);
-    proc.on('close', (code) => {
+    proc.on('close', (code, signal) => {
       if (code === 0 && fs.existsSync(output) && fs.statSync(output).size > 0) resolve(output);
-      else reject(new Error('convert-failed'));
+      else {
+        const lines = errText.split(/\r?\n/).map((item) => item.trim()).filter(Boolean);
+        const banner = /^(ffmpeg version|built with|configuration:|libav|libsw|libpostproc)\b/i;
+        const line = [...lines].reverse().find((item) => !banner.test(item) && !/^frame=/.test(item)) || '';
+        const why = line
+          || (signal ? `轉檔被系統中斷（${signal}）` : `轉檔失敗（代碼 ${code == null ? '無' : code}）`);
+        reject(new Error(String(why).slice(0, 180)));
+      }
     });
   });
 }
