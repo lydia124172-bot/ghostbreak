@@ -100,6 +100,12 @@
       return fetch(url, Object.assign({}, options, { headers: headers, credentials: 'same-origin' }));
     }
     let jobId = null;
+    let scriptRestored = false;
+    function restoreScript(job) {
+      if (scriptRestored || script.value.trim() || !job || !job.script) return;
+      script.value = job.script;
+      scriptRestored = true;
+    }
     let cfgStock = false;
     let cfgPixabay = false;
     let cfgPexelsKey = false;
@@ -304,6 +310,7 @@
       const timer = setInterval(async () => {
         const response = await ownerFetch('/api/broll/' + id);
         const job = await response.json();
+        restoreScript(job);
         msg.textContent = (job.message || '處理中') + '　' + (job.progress || 0) + '%';
         if (job.status === 'rendering' || (job.scenes && job.scenes.length)) {
           results.classList.remove('hidden');
@@ -371,7 +378,12 @@
       e.preventDefault();
       const text = script.value.trim();
       if (text.length < 40) {
-        msg.textContent = '文案請至少幾十字，方便分鏡。';
+        if (jobId) {
+          renderBtn.disabled = false;
+          renderBtn.click();
+          return;
+        }
+        msg.textContent = '旁白稿是空的。請把完整旁白貼回這個框。';
         return;
       }
       submit.disabled = true;
@@ -398,6 +410,7 @@
       ownerFetch('/api/broll/' + existing)
         .then((r) => r.json())
         .then((job) => {
+          restoreScript(job);
           if (job.status === 'done') renderScenes({ ...job, id: existing });
           else watch(existing);
         })

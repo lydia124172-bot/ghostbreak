@@ -508,7 +508,12 @@ app.get('/api/broll/:id', (req, res) => {
   if (!isOwner(req)) return res.status(401).json({ error: '請先登入後台' });
   const status = brollStatus(req.params.id);
   if (!status) return res.status(404).json({ error: '找不到任務' });
-  res.json({ id: req.params.id, ...status });
+  let script = '';
+  const scriptFile = path.join(BROLL_DIR, req.params.id, 'script.txt');
+  if (fs.existsSync(scriptFile)) {
+    try { script = fs.readFileSync(scriptFile, 'utf8').slice(0, 20000); } catch { /* 略過 */ }
+  }
+  res.json({ id: req.params.id, ...status, script });
 });
 
 app.get('/api/broll/:id/shotlist', (req, res) => {
