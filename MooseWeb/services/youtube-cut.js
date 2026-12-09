@@ -3,7 +3,6 @@
 
 const PACE = 1.08;
 const PUNCH_GAP_SEC = 17;
-const FONT = 'C\\\\:/Windows/Fonts/msjhbd.ttc';
 
 const VOICE = [
   '台灣華語女主播，聲音要有個性。',
@@ -72,37 +71,25 @@ function sectionAt(index, count) {
   return 'outro';
 }
 
-function glitchTitle(term) {
-  const text = cleanTitle(term);
-  if (!text) return '';
-  const base = `fontfile=${FONT}:text='${text}':fontsize=96:borderw=4:bordercolor=black`;
-  const flicker = "enable='between(t,0.12,0.28)+between(t,0.42,0.50)'";
-  return [
-    `drawtext=${base}:fontcolor=0x00ffff:x=(w-text_w)/2-16:y=(h-text_h)/2-8:${flicker}`,
-    `drawtext=${base}:fontcolor=0xff22aa:x=(w-text_w)/2+14:y=(h-text_h)/2+8:${flicker}`,
-    `drawtext=${base}:fontcolor=white:x=(w-text_w)/2:y=(h-text_h)/2:enable='between(t,0.18,2.4)'`,
-  ].join(',');
-}
-
 function sceneFilters({ dur, moving, punch, index }) {
   const seconds = Number(dur) || 4;
-  const slide = Number(index) % 2
-    ? 'clip(56*t,0,in_w-out_w)'
-    : 'clip((in_w-out_w)-56*t,0,in_w-out_w)';
+  const zoomOut = Number(index) % 2 === 1;
+  const span = Math.max(0.4, seconds).toFixed(2);
+  const x = zoomOut
+    ? `(in_w-out_w)*(1-min(1\\,t/${span}))`
+    : `(in_w-out_w)*min(1\\,t/${span})`;
   const base = moving
     ? [
-      "scale=w='trunc(1920*min(1.34,1.05+0.05*t)/2)*2':h='trunc(1080*min(1.34,1.05+0.05*t)/2)*2':eval=frame",
-      `crop=1920:1080:x='${slide}':y='clip((in_h-out_h)*0.35+24*t,0,in_h-out_h)'`,
+      'scale=1480:832:force_original_aspect_ratio=increase,crop=1480:832',
+      `crop=1280:720:'${x}':(in_h-out_h)/2`,
       'fps=30',
       'format=yuv420p',
       `trim=duration=${seconds}`,
       'setpts=PTS-STARTPTS',
     ].join(',')
-    : `scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,fps=30,format=yuv420p,trim=duration=${seconds},setpts=PTS-STARTPTS`;
+    : `scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1,fps=30,format=yuv420p,trim=duration=${seconds},setpts=PTS-STARTPTS`;
   const fx = [];
   if (punch && punch.kind === 'roast') fx.push("hue=s=0:enable='between(t,0.12,0.7)'");
-  if (punch && punch.kind === 'tick') fx.push("eq=brightness=0.2:enable='between(t,0.08,0.18)'");
-  if (punch && punch.title) fx.push(glitchTitle(punch.title));
   return [base, ...fx].filter(Boolean).join(',');
 }
 
@@ -167,15 +154,9 @@ function bedPlan(totalSec) {
 }
 
 function bumperFilters() {
-  const box = [
-    'drawbox=x=520:y=340:w=880:h=400:color=white@0.94:t=fill',
-    'drawbox=x=520:y=340:w=880:h=64:color=0xb42323:t=fill',
-  ].join(',');
-  const title = `fontfile=${FONT}:fontsize=42:x=(w-text_w)/2:borderw=0`;
   return [
-    box,
-    `drawtext=${title}:text='ERROR':fontcolor=white:y=352`,
-    `drawtext=${title}:text='進入下一階段':fontcolor=0x1a1a1a:y=500`,
+    'drawbox=x=(w-760)/2:y=(h-280)/2:w=760:h=280:color=white@0.94:t=fill',
+    'drawbox=x=(w-760)/2:y=(h-280)/2:w=760:h=52:color=0xb42323:t=fill',
   ].join(',');
 }
 
